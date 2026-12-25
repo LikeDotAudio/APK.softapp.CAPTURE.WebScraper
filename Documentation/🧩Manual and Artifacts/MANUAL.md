@@ -7,7 +7,7 @@ Capture Webscraper copies one website to your disk. It saves the HTML, makes Mar
 
 ## Before you start
 1. Use Python 3.10 or newer.
-2. Read the rules of the site that you want to copy. Copy only content that you may copy.
+2. Read the rules of the site that you want to copy. Copy only content that you have permission to copy.
 3. Install the packages.
 
 ```bash
@@ -68,5 +68,5 @@ The program has no window. This picture shows real terminal output.
 ## Limits
 - One run copies one site.
 - A file larger than 2 MB is not saved, unless the config changes the limit.
-- The query part of an address is dropped unless `keep_query` is `true`.
+- The scraper removes the query part of an address unless `keep_query` is `true`.
 - The program does not run page scripts.
