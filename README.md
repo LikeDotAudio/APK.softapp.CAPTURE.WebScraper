@@ -2,13 +2,15 @@
 
 > 📷 **Capture Webscraper** — a polite single-site mirror: fetch one website's HTML, convert each page to Markdown, and stitch the Markdown into size-capped archives.
 
+📖 **Read more:** [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) · [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md) · [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md) · [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
+
 📚 **Wiki:** [Documentation/README.md](Documentation/README.md) — [principles](Documentation/%F0%9F%8F%9BPhilosophy/PRINCIPLES.md), [architecture](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/ARCHITECTURE.md), [delivery](Documentation/%F0%9F%8C%8DPublishing/DELIVERY.md).
 
 ---
 
 ## 🧩 Architectural Role
 * **Family**: Softapps · `CAPTURE` (data capture, ingestion and scrapers)
-* **Category**: `CAPTURE` (`display.json` `"category"`); no `group`/`subGroup`
+* **Category**: `CAPTURE`; group `Ingest & Capture` (`display.json`)
 * **Pipeline Stage**: none declared. Its output is intake material — the `01 · Event` lane in the doctrine's terms — but nothing files it there.
 
 ---
@@ -45,7 +47,7 @@ Query strings are dropped by default (so tracking and session links do not multi
   ```
   No prompt: it runs unattended.
 * **As a library**: `pip install .` then `apk_webscraper.crawl(url, out=..., media=..., logger=..., on_file=...)` — CAPTURE.crawler's Web Crawler tab and SCANALYZER's Crawler.Like.Audio do this.
-* **Tests**: `python3 -m pytest -q tests` — 21 passed on 2026-10-30, no external request.
+* **Tests**: `python3 -m pytest -q tests` — 22 passed on 2026-12-24, no external request.
 * **Backfill**: `python3 -m apk_webscraper.backfill <tree> <url-prefix> [--alias NEW=OLD] [--exclude NAME]`.
 * **Web Portal Entry**: none that opens in a browser. `display.json` names `"entry": "Scraper.py"` (`"tech": "python"`), a CLI.
 * **Ports / MQTT**: none.
